@@ -1,0 +1,149 @@
+/* EMPIRE TECH - Fond : Bleu marine foncé + Arc électrique Jaune Ensoleillé */
+/* Bleu marine foncé : #0A1E4A | Jaune ensoleillé : #FFD700 / #FFC107 / #FFE45E */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{--navy:#0A1E4A;--navy2:#132E63;--gold:#FFC107;--sun:#FFD700;--sun-light:#FFE45E;--gold-light:#FFF3CD;--green:#25D366;--text:#1A2332;--grey:#5A6B8A}
+
+/* ===== FOND BLEU MARINE FONCÉ ===== */
+body{
+  background-color:#0A1E4A;
+  background-image:
+    /* Petites taches blanches / étoiles très légères */
+    radial-gradient(circle at 12% 20%, rgba(255,255,255,0.9) 0px, rgba(255,255,255,0.9) 1.2px, transparent 2.2px),
+    radial-gradient(circle at 85% 15%, rgba(255,255,255,0.8) 0px, rgba(255,255,255,0.8) 1px, transparent 2px),
+    radial-gradient(circle at 30% 85%, rgba(255,255,255,0.8) 0px, rgba(255,255,255,0.8) 1.2px, transparent 2.2px),
+    radial-gradient(circle at 75% 88%, rgba(255,255,255,0.9) 0px, rgba(255,255,255,0.9) 1px, transparent 2px);
+  background-attachment:fixed;
+  color:var(--text);line-height:1.6;position:relative;min-height:100vh;overflow-x:hidden;
+}
+
+/* ===== ARC ÉLECTRIQUE JAUNE ENSOLEILLÉ - QUI TRAVERSE LE SITE ===== */
+body::before{
+  content:"";
+  position:fixed;
+  top:-180px; left:-20%; right:-20%;
+  height:420px;
+  /* L'ARC : un demi-cercle jaune ensoleillé */
+  background: radial-gradient(ellipse at 50% 100%, rgba(255,215,0,0.95) 0%, rgba(255,193,7,0.85) 18%, rgba(255,228,94,0.55) 32%, transparent 55%);
+  border-bottom:6px solid #FFD700;
+  border-radius:0 0 50% 50% / 0 0 100% 100%;
+  box-shadow:0 0 60px 18px rgba(255,215,0,0.55), 0 0 120px 40px rgba(255,193,7,0.30);
+  pointer-events:none;z-index:0;
+}
+/* Deuxième arc plus fin, effet électrique */
+body::after{
+  content:"";
+  position:fixed;
+  top:-120px; left:5%; right:5%;
+  height:300px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255,228,94,0.9) 0%, rgba(255,215,0,0.6) 25%, transparent 60%);
+  border-bottom:3px solid #FFE45E;
+  border-radius:0 0 50% 50% / 0 0 100% 100%;
+  filter:blur(1px);
+  pointer-events:none;z-index:0;
+}
+
+/* Logo en fond - très léger */
+.wrap::before{
+  content:"";
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:520px;height:520px;
+  background-image:url('logo.jpg');
+  background-size:contain;background-repeat:no-repeat;background-position:center;
+  opacity:0.04;pointer-events:none;z-index:0;
+}
+
+header, .wrap, footer{position:relative;z-index:1}
+/* HEADER - Bleu marine encore plus foncé + ligne or */
+header{background:#060F2A;color:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:4px solid var(--sun);flex-wrap:wrap;gap:10px;box-shadow:0 0 25px rgba(255,215,0,0.35)}
+header b{font-size:24px;letter-spacing:3px} header b span{color:var(--sun)}
+header small{color:#C9D2E3;letter-spacing:2px;font-size:11px}
+.header-phones{font-size:13px;text-align:right;line-height:1.7}
+.yellow{color:var(--sun)}
+.logo-mini{height:52px;width:auto;max-width:150px;object-fit:contain;border-radius:8px;border:2px solid var(--sun);background:#fff;padding:4px 8px;box-shadow:0 0 12px rgba(255,215,0,0.6)}
+.top-nav{display:flex;gap:8px}
+.top-nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:20px;font-size:14px;font-weight:bold;border:2px solid rgba(255,255,255,.25)}
+.top-nav a.nav-active{background:var(--sun);color:var(--navy);border-color:var(--sun)}
+.page-active{display:block!important}
+.hidden{display:none!important}
+.progress-text{display:flex;justify-content:space-between;font-size:13px;font-weight:bold;color:#fff;margin-bottom:6px}
+.progress-bg{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);height:12px;border-radius:20px;overflow:hidden;margin-bottom:14px}
+.progress-fill{background:linear-gradient(90deg,#FFD700,#FFE45E,#FFFFFF);height:100%;transition:width .4s;box-shadow:0 0 10px #FFD700}
+.page-top{border-bottom:2px solid #DCE6F5;padding-bottom:12px;margin-bottom:14px}
+.page-num{display:inline-block;background:var(--navy);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;letter-spacing:1px;font-weight:bold;margin-bottom:8px;border:1px solid #FFD700}
+.nav-page{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.nav-page .btn{margin-top:0}
+.slogan{font-size:18px;color:#3A4A66;margin-top:8px;font-style:italic}
+.slogan b{color:#0A1E4A}
+.hero-logo{width:300px;max-width:85vw;height:auto;object-fit:contain;border-radius:14px;border:4px solid var(--sun);background:#fff;padding:12px 16px;box-shadow:0 0 30px rgba(255,215,0,0.7), 0 8px 25px rgba(0,0,0,.3);margin-bottom:14px}
+.logo-admin-login{width:260px;max-width:85vw;height:auto;object-fit:contain;border-radius:12px;border:3px solid #FFD700;background:#fff;padding:10px 14px}
+.hero-bar{background:linear-gradient(90deg,#FFD700,#FFC107);color:var(--navy);display:inline-block;padding:10px 22px;border-radius:4px;font-weight:900;font-size:18px;margin-top:16px;box-shadow:0 4px 0 #D99A00, 0 0 20px rgba(255,215,0,0.7)}
+.empire-steps{background:#060F2A;color:#fff;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,215,0,.4)}
+.empire-steps div{padding:18px 14px;text-align:center;border-right:1px solid rgba(255,255,255,.15)}
+.empire-steps div:last-child{border-right:0}
+.empire-steps b{background:var(--sun);color:var(--navy);padding:4px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;display:inline-block;margin-bottom:8px}
+.empire-steps p{font-size:13px;color:#D6DEEC}
+.empire-steps span{font-size:26px;display:block}
+.wrap{max-width:900px;margin:0 auto;padding:20px 5% 60px}
+.steps-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.steps-bar div{background:#fff;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold;border:2px solid #fff}
+.steps-bar div.active{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.card{background:#FFFFFF;border-radius:18px;padding:26px;box-shadow:0 15px 40px rgba(0,0,0,.45), 0 0 0 2px rgba(255,215,0,0.25);margin-bottom:16px;border-top:5px solid var(--sun);border:1px solid rgba(255,255,255,.6)}
+.card h2{color:var(--navy);font-size:23px} .card h2 span{color:#D99A00}
+.card p.sub{color:var(--grey);font-size:14px}
+label{font-weight:bold;font-size:13px;display:block;margin-top:12px;color:var(--navy)}
+input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1.5px solid #C9D6EE;border-radius:10px;font-size:15px;background:#F8FAFF}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(255,215,0,.25)}
+.check{width:auto}
+.btn{display:block;background:linear-gradient(90deg,#FFD700,#FFC107);color:var(--navy);padding:14px;border-radius:30px;font-weight:900;border:0;cursor:pointer;margin-top:16px;width:100%;font-size:16px;text-align:center;text-decoration:none;box-shadow:0 4px 0 #D99A00, 0 0 15px rgba(255,215,0,0.5)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #D99A00}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 4px 0 #128C3A}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 4px 0 #060F2A}
+.btn-outline{background:#fff;border:2px solid var(--navy);color:var(--navy);box-shadow:none}
+.inline-btn{display:inline-block;width:auto;padding:12px 18px;text-decoration:none}
+.salons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.salon{border:2px solid #DCE6F5;border-radius:16px;padding:16px;cursor:pointer;text-align:center;background:#F8FAFF}
+.salon.selected{border-color:var(--sun);background:#FFF8D6;box-shadow:0 0 18px rgba(255,215,0,0.6), 0 6px 18px rgba(255,193,7,.35)}
+.salon b{color:var(--navy);display:block} .salon small{color:var(--grey)} .salon span{font-size:32px}
+.green-bold{color:#0A7A3A!important;font-weight:bold}
+.salon-choisi{margin-top:12px;font-weight:bold;color:var(--navy)} .note{font-size:13px;color:var(--grey)}
+.recap{background:#FFF8D6;padding:14px;border-radius:12px;font-size:14px;border-left:5px solid var(--sun)}
+.admin-box{background:#EAF7EE;border:1px solid #BDE5C8;border-radius:14px;padding:16px;margin-top:14px}
+.central-box{background:#FFF8D6;border:1.5px solid var(--sun);border-radius:14px;padding:16px;margin-top:14px}
+.chat-title{margin-top:18px;font-size:17px;color:var(--navy)}
+.chat-box{background:#E8EEF7;border-radius:14px;padding:14px;margin-top:14px;max-height:280px;overflow:auto}
+.msg{background:#fff;padding:10px 12px;border-radius:12px;margin-bottom:8px;font-size:14px}
+.msg.client{margin-left:30px;background:#DCF8C6} .msg.admin{margin-right:30px;background:#fff}
+.msg small{color:#888;font-size:11px;display:block}
+.chat-input{display:flex;gap:8px;margin-top:10px} .chat-input input{flex:1} .chat-input button{background:var(--green);color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:900;cursor:pointer}
+.nda{background:#FFF8D6;border:1px solid var(--sun);border-radius:14px;padding:14px;font-size:13px;max-height:180px;overflow:auto;margin-top:12px}
+#signature{width:100%;height:140px;border:2px dashed var(--navy);border-radius:12px;background:#fff;touch-action:none}
+.badge{display:inline-block;background:var(--navy2);color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;margin:4px}
+.badge-gold{background:var(--sun);color:var(--navy);font-weight:900}
+.success{background:#EAF7EE;border:2px solid var(--green);padding:20px;border-radius:16px;text-align:center}
+.clear-btn{padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;margin-top:8px}
+.small-grey{font-size:12px;color:#666;margin-top:8px}
+.empire-values{background:#fff;border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:14px;align-items:center;box-shadow:0 8px 25px rgba(0,0,0,.25);margin-bottom:18px;overflow:hidden;border:1px solid rgba(255,215,0,.3)}
+.empire-values div{border-right:1px solid #E6EAF0;padding-right:12px}
+.empire-values div:last-child{border-right:0;background:var(--sun);margin:-18px -18px -18px 0;padding:18px;color:var(--navy)}
+.empire-values b{color:var(--navy);font-size:13px;letter-spacing:1px}
+.empire-values p{font-size:13px;color:var(--grey)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{background:#fff;padding:18px;border-radius:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2);border:1px solid #fff}
+.stat b{font-size:28px;color:#0A1E4A;display:block} .stat small{color:#666}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{padding:10px 16px;border-radius:20px;border:1px solid #fff;background:#fff;cursor:pointer;font-weight:bold}
+.filters button.active{background:#FFD700;border-color:#FFD700}
+.search{margin-bottom:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th{background:#0A1E4A;color:#fff;padding:12px 10px;text-align:left;font-size:13px}
+td{padding:12px 10px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}
+tr:hover{background:#FFF8D6}
+.badge-salon{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold;color:#fff}
+.bg-bat{background:#0A1E4A} .bg-ind{background:#B77900} .bg-res{background:#0A7A3A}
+.badge-contrat{background:#25D366;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.badge-attente{background:#FFD700;color:#222;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.mini-btn{display:inline-block;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:bold;text-decoration:none;margin:2px 2px 0 0}
+.mini-green{background:#25D366;color:#fff} .mini-navy{background:#0A1E4A;color:#fff} .mini-red{background:#FFEBEE;color:#D32F2F;border:1px solid #FFCDD2}
+footer{background:#060F2A;color:#B9C6D6;text-align:center;padding:18px;font-size:13px;border-top:4px solid var(--sun);box-shadow:0 -5px 25px rgba(255,215,0,0.25)}
+.float{position:fixed;right:16px;bottom:16px;background:var(--green);color:#fff;padding:14px 18px;border-radius:30px;font-weight:900;z-index:99;text-decoration:none}
+@media(max-width:800px){.salons{grid-template-columns:1fr} .empire-steps{grid-template-columns:1fr} .empire-values{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} .top-nav{width:100%;justify-content:center} .hero-logo{width:240px} .logo-mini{height:44px} .nav-page{grid-template-columns:1fr} body::before{height:320px;top:-140px} body::after{height:220px;top:-90px}}

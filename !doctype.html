@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMPIRE TECH - Portail Client | Douala</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:12px">
+    <img src="logo.jpg" class="logo-mini" id="logoSecret" alt="EMPIRE TECH">
+    <div><b>EMPIRE <span>TECH</span></b><br><small>Portail Client - Akwa, Douala</small></div>
+  </div>
+  <div class="header-phones">📞 Central : 686 76 95 09<br><b class="yellow">✍️ Signature : 686 76 95 09</b></div>
+</header>
+
+<!-- PARTIE CLIENT -->
+<div id="partieClient">
+<div class="wrap">
+
+  <!-- PAGE ACCUEIL -->
+  <div id="pageAccueil" class="card page-active" style="text-align:center">
+    <img src="logo.jpg" class="hero-logo" alt="EMPIRE TECH - Building Electric Solar">
+    <div style="font-size:12px;letter-spacing:3px;color:#0A1E4A;font-weight:900">BUILDING • ELECTRIC • SOLAR</div>
+    <h1 style="font-size:32px;color:#0A1E4A">EMPIRE <span style="color:#D99A00">TECH</span></h1>
+    <div class="slogan">Une vision authentique de <b>l'électricité</b></div>
+    <div class="hero-bar">Bon début de semaine</div>
+    <p style="color:#3A4A66;margin-top:12px">Électricité du bâtiment • Électricité Industrielle • Réseaux IT</p>
+    <div class="empire-steps">
+      <div><span>🏠⚡</span><b>AVANT</b><p>Étude personnalisée</p></div>
+      <div><span>👷⚡</span><b>PENDANT</b><p>Installation aux normes</p></div>
+      <div><span>⚙️⚡</span><b>APRÈS</b><p>Suivi et maintenance</p></div>
+    </div>
+    <button class="btn" onclick="showPage('page1')">Commencer → Mes informations personnelles</button>
+  </div>
+
+  <!-- BARRE PROGRESSION -->
+  <div id="progressBar" class="hidden">
+    <div class="progress-text"><span id="progressLabel">Étape 1 sur 5</span><span id="progressPourcent">20%</span></div>
+    <div class="progress-bg"><div id="progressFill" class="progress-fill" style="width:20%"></div></div>
+  </div>
+
+  <!-- PAGE 1 : INFORMATIONS PERSONNELLES -->
+  <div id="page1" class="card hidden">
+    <div class="page-top"><span class="page-num">PAGE 1 / 5 - INFORMATIONS PERSONNELLES</span><h2>Informations <span>Personnelles</span></h2><p class="sub">Titre de la page actuelle : Informations Personnelles. Remplissez tout pour continuer.</p></div>
+    <label>Nom *</label><input id="nom" placeholder="Ex: Nliba">
+    <label>Prénom *</label><input id="prenom" placeholder="Ex: Pan">
+    <label>Quartier *</label><input id="quartier" placeholder="Ex: Akwa - Douala">
+    <label>Profession *</label><input id="profession" placeholder="Ex: Commerçant / Ingénieur / Particulier">
+    <label>Numéro de téléphone / WhatsApp *</label><input id="tel" placeholder="Ex: 686 76 95 09">
+    <label>Email *</label><input id="email" type="email" placeholder="Ex: pan@email.com">
+    <div class="nav-page"><button class="btn btn-outline" onclick="showPage('pageAccueil')">← Accueil</button><button class="btn" onclick="goSalon()">Continuer → Choisir mon domaine</button></div>
+  </div>
+
+  <!-- PAGE 2 : 3 OPTIONS SALONS - 1 SEUL CLIC -->
+  <div id="page2" class="card hidden">
+    <div class="page-top"><span class="page-num">PAGE 2 / 5 - CHOIX DU DOMAINE</span><h2>Choisissez <span>votre domaine</span></h2><p class="sub">Cliquez sur UNE seule option. Elle vous amènera à sa page.</p></div>
+    <div class="salons">
+      <div class="salon" id="salonBat" onclick="choisirSalon(this,'Électricité Bâtiment')"><span>🏠⚡</span><b>Électricité Bâtiment</b><small>Installation bâtiment, coffrets BT, mise aux normes</small></div>
+      <div class="salon" id="salonElec" onclick="choisirSalon(this,'Électricité Industrielle')"><span>🏭⚡</span><b>Électricité</b><small>Électricité Industrielle - Armoires, moteurs, groupes</small></div>
+      <div class="salon" id="salonRes" onclick="choisirSalon(this,'Réseaux IT')"><span>🖧🛠️</span><b>Réseaux IT</b><small>Maintenance Réseaux Informatique, câblage, fibre, baie</small></div>
+    </div>
+    <p id="salonChoisi" class="salon-choisi"></p>
+    <div class="nav-page"><button class="btn btn-outline" onclick="showPage('page1')">← Retour</button><button class="btn" onclick="goTypeBesoin()">Continuer → Type d'intervention</button></div>
+  </div>
+
+  <!-- PAGE 3 : 4 OPTIONS TYPE - 1 SEUL CLIC -->
+  <div id="page3" class="card hidden">
+    <div class="page-top"><span class="page-num">PAGE 3 / 5 - TYPE D'INTERVENTION</span><h2>Choisissez <span>votre type d'intervention</span></h2><p class="sub" id="typeSub">Domaine : </p><p class="sub">Cliquez sur UNE seule option. Elle vous amènera à sa page.</p></div>
+    <div class="salons" style="grid-template-columns:1fr 1fr">
+      <div class="salon" id="typeInstall" onclick="choisirType(this,'Installation')"><span>🆕</span><b>Installation</b><small>Nouvelle installation complète</small></div>
+      <div class="salon" id="typeDepan" onclick="choisirType(this,'Dépannage')"><span>🚨</span><b>Dépannage</b><small>Panne, coupure, urgence</small></div>
+      <div class="salon" id="typeMaint" onclick="choisirType(this,'Maintenance')"><span>🔧</span><b>Maintenance</b><small>Entretien, contrôle, suivi</small></div>
+      <div class="salon" id="typeRehab" onclick="choisirType(this,'Réhabilitation')"><span>♻️</span><b>Réhabilitation</b><small>Rénovation, remise aux normes</small></div>
+    </div>
+    <p id="typeChoisi" class="salon-choisi"></p>
+    <div class="nav-page"><button class="btn btn-outline" onclick="showPage('page2')">← Retour</button><button class="btn" onclick="goDescription()">Continuer → Décrire mon besoin</button></div>
+  </div>
+
+  <!-- PAGE 4 : DESCRIPTION COMPLÈTE, PRÉCISE, DÉTAILLÉE -->
+  <div id="page4" class="card hidden">
+    <div class="page-top"><span class="page-num">PAGE 4 / 5 - DESCRIPTION DÉTAILLÉE</span><h2>Expliquez <span>votre besoin en détail</span></h2><p class="sub" id="descSub"></p></div>
+    <label>Expliquez de manière complète, précise et détaillée votre besoin *</label><textarea id="besoinDetail" rows="5" placeholder="Ex: Je veux installer l'électricité complète de ma villa R+1 à Akwa, 4 chambres, salon, cuisine, 2 climatiseurs, chauffe-eau... Précisez tout : surface, nombre de pièces, appareils, puissance..."></textarea>
+    <label>Zone de travail / Quartier précis *</label><input id="zoneTravail" placeholder="Ex: Akwa - Rue Joffre, derrière hôtel, Douala - Précisez l'adresse exacte">
+    <label>Résultat attendu *</label><textarea id="resultatAttendu" rows="3" placeholder="Ex: Je veux que toute la maison soit alimentée sans coupure, avec coffret aux normes, prises partout, éclairage LED..."></textarea>
+    <label>Délai du livrable souhaité *</label><input id="delaiLivrable" type="date">
+    <label>Budget estimé (optionnel)</label><select id="budget"><option>Je ne sais pas encore</option><option>Moins de 100 000 FCFA</option><option>100 000 - 500 000 FCFA</option><option>500 000 - 2 000 000 FCFA</option><option>Plus de 2 000 000 FCFA</option></select>
+    <div class="nav-page"><button class="btn btn-outline" onclick="showPage('page3')">← Retour</button><button class="btn" onclick="goConfidentialite()">Envoyer ma demande → Accord de confidentialité</button></div>
+  </div>
+
+  <!-- PAGE 5 : ACCORD DE CONFIDENTIALITÉ NUMÉRIQUE -->
+  <div id="page5" class="card hidden">
+    <div class="page-top"><span class="page-num">PAGE 5 / 5 - ACCORD DE CONFIDENTIALITÉ</span><h2>Accord de <span>Confidentialité Numérique</span></h2><p class="sub">Obligatoire pour protéger le devis et les informations EMPIRE TECH.</p></div>
+    <div id="recapDemande" class="recap"></div>
+    <div class="nda"><b>ACCORD DE CONFIDENTIALITÉ NUMÉRIQUE - EMPIRE TECH</b><br><br>
+      <b>Art.1 :</b> Le client et EMPIRE TECH s'engagent à ne pas divulguer les informations concernant le devis, les prix, les plans, les documents techniques et tout élément indispensable à EMPIRE TECH.<br>
+      <b>Art.2 :</b> Aucun partage du devis, des prix, des plans à un tiers sans autorisation écrite de EMPIRE TECH.<br>
+      <b>Art.3 :</b> Valable pendant le contrat + 2 ans après la fin des travaux.<br>
+      <b>Art.4 :</b> La signature électronique ci-dessous vaut signature manuscrite et autorise EMPIRE TECH à constituer le devis.<br><br>
+      Fait à Douala, le <span id="dateNDA"></span> - EMPIRE TECH, Akwa - Douala. Admin Central : 686 76 95 09.
+    </div>
+    <label><input type="checkbox" id="checkNDA" class="check"> J'ai lu et j'accepte l'accord de confidentialité * - Je ne divulguerai pas les infos du devis</label>
+    <label>Signature numérique * - Signez avec doigt / souris</label><canvas id="signature"></canvas><br><button onclick="clearSign()" class="clear-btn">Effacer</button>
+    <label>Nom + Prénom pour confirmer la signature *</label><input id="nomSign" placeholder="Recopiez votre Nom + Prénom">
+    <div class="nav-page"><button class="btn btn-outline" onclick="showPage('page4')">← Retour</button><button class="btn btn-green" onclick="signerAccord()">✅ Signer l'accord</button></div>
+  </div>
+
+  <!-- PAGE 6 : NOTIFICATION - ADMIN CENTRAL VA VOUS CONTACTER -->
+  <div id="page6" class="card hidden" style="text-align:center">
+    <div style="font-size:60px">🔔</div>
+    <h2 style="color:#0A1E4A">Demande bien reçue !</h2>
+    <div class="success" id="notifBox"><h3>📩 Notification</h3><p id="notifText"></p></div>
+    <p style="margin-top:14px;color:#333">Un expert EMPIRE TECH a reçu votre demande. Vous n'avez rien d'autre à faire.</p>
+    <button class="btn btn-outline" onclick="showPage('pageAccueil')">← Retour à l'accueil</button>
+    <button class="btn" onclick="showSite('client');showPage('pageAccueil')">Faire une nouvelle demande</button>
+  </div>
+
+</div>
+</div>
+
+<!-- SALON ADMINISTRATEUR - BASE DE DONNÉES - INVISIBLE POUR LE CLIENT -->
+<div id="partieAdmin" class="hidden">
+  <div class="wrap" style="max-width:1100px">
+    <div id="loginAdmin" class="card" style="max-width:460px;margin:30px auto;text-align:center">
+      <img src="logo.jpg" class="logo-admin-login" alt="EMPIRE TECH">
+      <h2 style="margin-top:10px">🔐 Accès Réservé</h2>
+      <p class="sub">Salon Administrateur - Base de données clients<br>Mot de passe : <b>686769509</b></p>
+      <label style="text-align:left">Mot de passe *</label><input id="pass" type="password" placeholder="•••••••••">
+      <button class="btn" onclick="loginAdmin()">Entrer dans le Salon Administrateur →</button>
+      <p id="loginError" style="color:red;font-size:13px;margin-top:8px"></p>
+      <button class="btn btn-outline" onclick="showSite('client')">← Retour</button>
+    </div>
+
+    <div id="dashboardAdmin" class="hidden">
+      <div style="display:flex;align-items:center;gap:12px"><img src="logo.jpg" style="width:90px;height:auto;border-radius:8px;border:2px solid #FFC107;background:#fff;padding:4px"><div><h2 style="color:#0A1E4A">📊 Salon Administrateur</h2><p style="color:#666;font-size:14px">Base de données de TOUS les clients EMPIRE TECH - Infos personnelles, type de besoin, délai, quartier / zone de travail</p></div></div>
+      <div class="stats">
+        <div class="stat"><b id="totalClients">0</b><small>Total Clients</small></div>
+        <div class="stat"><b id="totalBat">0</b><small>🏠 Électricité Bâtiment</small></div>
+        <div class="stat"><b id="totalElec">0</b><small>🏭 Électricité</small></div>
+        <div class="stat"><b id="totalRes">0</b><small>🖧 Réseaux IT</small></div>
+      </div>
+      <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="stat"><b id="totalInstall">0</b><small>🆕 Installation</small></div>
+        <div class="stat"><b id="totalDepan">0</b><small>🚨 Dépannage</small></div>
+        <div class="stat"><b id="totalMaint">0</b><small>🔧 Maintenance</small></div>
+      </div>
+      <div class="filters">
+        <button class="active" onclick="filterSalon('Tous',this)">Tous</button>
+        <button onclick="filterSalon('Électricité Bâtiment',this)">🏠 Bâtiment</button>
+        <button onclick="filterSalon('Électricité Industrielle',this)">🏭 Électricité</button>
+        <button onclick="filterSalon('Réseaux IT',this)">🖧 Réseaux IT</button>
+        <button onclick="filterSalon('Installation',this)">🆕 Installation</button>
+        <button onclick="filterSalon('Dépannage',this)">🚨 Dépannage</button>
+        <button onclick="filterSalon('Maintenance',this)">🔧 Maintenance</button>
+        <button onclick="filterSalon('Réhabilitation',this)">♻️ Réhabilitation</button>
+      </div>
+      <input class="search" id="search" placeholder="🔍 Rechercher : nom, prénom, téléphone, quartier, zone de travail, besoin..." oninput="renderAdmin()">
+      <div style="overflow:auto">
+        <table><thead><tr><th>Informations Personnelles</th><th>Domaine + Type de Besoin</th><th>Besoin Détaillé / Zone / Résultat</th><th>Délai Livrable</th><th>Actions</th></tr></thead><tbody id="tbody"></tbody></table>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-green" style="flex:1" onclick="exportCSV()">📥 Exporter Base de Données en Excel (CSV)</button>
+        <button class="btn btn-navy" style="flex:1" onclick="addDemo()">+ Ajouter client démo</button>
+        <button class="btn btn-outline" style="flex:1" onclick="clearAll()">🗑️ Tout effacer</button>
+      </div>
+      <button class="btn btn-outline" onclick="showSite('client')">← Retour à l'Espace Client</button>
+      <button class="btn" onclick="logoutAdmin()">🔒 Se déconnecter</button>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 EMPIRE TECH - Akwa, Douala - Central : 686 76 95 09 | Signature Contrat : 686 76 95 09 <span id="pointSecret" style="color:#0A1E4A;cursor:pointer">.</span></footer>
+<a id="floatWA" class="float" target="_blank" href="https://wa.me/237686769509">💬 WhatsApp Central</a>
+<script src="app.js"></script>
+</body>
+</html>
